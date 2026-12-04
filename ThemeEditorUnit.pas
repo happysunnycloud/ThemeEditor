@@ -74,7 +74,7 @@ type
     FormCaptionRadioButton: TRadioButton;
     ColorSettingsLayout: TLayout;
     FontSettingsLayout: TLayout;
-    Layout5: TLayout;
+    TestSettingsLayout: TLayout;
     BoldCheckBox: TCheckBox;
     ItalicCheckBox: TCheckBox;
     UnderlineCheckBox: TCheckBox;
@@ -92,13 +92,13 @@ type
     ItemsBackgroundRectangle: TRectangle;
     ItemsBackgroundRadioButton: TRadioButton;
     BorderFrameKindComboBox: TComboBox;
-    ButtonGroupBox: TGroupBox;
-    ButtonNormalBackgroundRadioButton: TRadioButton;
-    ButtonFocusedFrameRadioButton: TRadioButton;
-    ButtonLabelTextRadioButton: TRadioButton;
-    ButtonFocusedBackgroundRadioButton: TRadioButton;
+    ControlGroupBox: TGroupBox;
+    ControlNormalBackgroundRadioButton: TRadioButton;
+    ControlFocusedFrameRadioButton: TRadioButton;
+    ControlLabelTextRadioButton: TRadioButton;
+    ControlFocusedBackgroundRadioButton: TRadioButton;
     ButtonLeftLayout: TLayout;
-    ButtonNormalFrameRadioButton: TRadioButton;
+    ControlNormalFrameRadioButton: TRadioButton;
     Button1: TButton;
     Button2: TButton;
     CloseButton: TButton;
@@ -106,6 +106,13 @@ type
     MinIconMouseOverBackgrounColorRadioButton: TRadioButton;
     MaxIconMouseOverBackgrounColorRadioButton: TRadioButton;
     ToolIconsColorRadioButton: TRadioButton;
+    ControlsGroupBox: TGroupBox;
+    ButtonRadioButton: TRadioButton;
+    EditRadioButton: TRadioButton;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    CopyColorButton: TButton;
+    PastColorButton: TButton;
     procedure FormCreate(Sender: TObject);
     procedure ColorQuadChange(Sender: TObject);
     procedure BorderFrameRadioButtonClick(Sender: TObject);
@@ -145,17 +152,21 @@ type
     procedure HintBorderFrameRadioButtonClick(Sender: TObject);
     procedure ItemsBackgroundRadioButtonClick(Sender: TObject);
     procedure BorderFrameKindComboBoxChange(Sender: TObject);
-    procedure ButtonNormalBackgroundRadioButtonClick(Sender: TObject);
-    procedure ButtonFocusedBackgroundRadioButtonClick(Sender: TObject);
-    procedure ButtonNormalFrameRadioButtonClick(Sender: TObject);
-    procedure ButtonFocusedFrameRadioButtonClick(Sender: TObject);
-    procedure ButtonLabelTextRadioButtonClick(Sender: TObject);
+    procedure ControlNormalBackgroundRadioButtonClick(Sender: TObject);
+    procedure ControlFocusedBackgroundRadioButtonClick(Sender: TObject);
+    procedure ControlNormalFrameRadioButtonClick(Sender: TObject);
+    procedure ControlFocusedFrameRadioButtonClick(Sender: TObject);
+    procedure ControlLabelTextRadioButtonClick(Sender: TObject);
     procedure CloseButtonClick(Sender: TObject);
     procedure CloseIconMouseOverBackgroundColorRadioButtonClick(
       Sender: TObject);
     procedure ToolIconsColorRadioButtonClick(Sender: TObject);
     procedure MinIconMouseOverBackgrounColorRadioButtonClick(Sender: TObject);
     procedure MaxIconMouseOverBackgrounColorRadioButtonClick(Sender: TObject);
+    procedure ButtonRadioButtonClick(Sender: TObject);
+    procedure EditRadioButtonClick(Sender: TObject);
+    procedure CopyColorButtonClick(Sender: TObject);
+    procedure PastColorButtonClick(Sender: TObject);
   private
     FTheme: TTheme;
 
@@ -185,19 +196,22 @@ uses
   , FMX.ImageToolsUnit
   , FMX.ControlToolsUnit
   , BorderFrameUnit
-  , FMX.ButtonDecorator
+  , FMX.ControlDecorator
+  , StringToolsUnit
   ;
 
 procedure TMainForm.ThemeApply;
 var
-  ButtonDecorator: TButtonDecorator;
+  ButtonDecorator: TControlDecorator;
+  EditDecorator: TControlDecorator;
 begin
   Self.Fill.Color := FTheme.FormSettings.BackgroundColor;
-  BorderFrame.Kind := FTheme.FormSettings.BorderFrameKind;
-  BorderFrame.Color := FTheme.FormSettings.BorderFrameColor;
-  BorderFrame.CaptionColor := FTheme.FormSettings.CustomTextSettings.FontColor;
+  BorderFrame.Kind := FTheme.FormSettings.BorderFrameSettings.Kind;
+  BorderFrame.Color := FTheme.FormSettings.BorderFrameSettings.Color;
+  BorderFrame.CaptionText.TextSettings.FontColor :=
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontColor;
 
-  FTheme.FormSettings.CustomTextSettings.ApplyTo(BorderFrame.CaptionText);
+  FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.ApplyTo(BorderFrame.CaptionText);
 
   FTheme.CommonSettings.CustomTextSettings.ApplyTo(CommontTextSettingsLabel);
 
@@ -229,37 +243,52 @@ begin
   FTheme.HintTheme.CustomTextSettings.ApplyTo(HintLabel);
 
   // Полное отображение темы
-  ButtonDecorator := TButtonDecorator.GetDecorator(Button1);
+  ButtonDecorator := TControlDecorator.GetDecorator(Button1);
   ButtonDecorator.NormalBackgroundColor := FTheme.ButtonSettings.NormalBackgroundColor;
   ButtonDecorator.FocusedBackgroundColor := FTheme.ButtonSettings.FocusedBackgroundColor;
   ButtonDecorator.NormalFrameColor := FTheme.ButtonSettings.NormalFrameColor;
   ButtonDecorator.FocusedFrameColor := FTheme.ButtonSettings.FocusedFrameColor;
+  FTheme.ButtonSettings.CustomTextSettings.ApplyTo(Button1);
 
-  FTheme.ButtonSettings.CustomTextSettings.ApplyTo(ButtonDecorator.TextLabel);
-
-  // Отображает только часть темы отвечающец за состояние Focused
-  ButtonDecorator := TButtonDecorator.GetDecorator(Button2);
+  // Отображает только часть темы отвечающей за состояние Focused
+  ButtonDecorator := TControlDecorator.GetDecorator(Button2);
   ButtonDecorator.NormalBackgroundColor := FTheme.ButtonSettings.FocusedBackgroundColor;
   ButtonDecorator.NormalFrameColor := FTheme.ButtonSettings.FocusedFrameColor;
 
   FTheme.ButtonSettings.CustomTextSettings.Container := Button2;
   FTheme.ButtonSettings.CustomTextSettings.Apply;
-//  FTheme.ButtonSettings.CustomTextSettings.ApplyTo(ButtonDecorator.TextLabel);
 
-  BorderFrame.ToolButtonColor := FTheme.FormSettings.BorderFrameToolButtonColor;
+  // Полное отображение темы
+  EditDecorator := TControlDecorator.GetDecorator(Edit1);
+  EditDecorator.NormalBackgroundColor := FTheme.EditSettings.NormalBackgroundColor;
+  EditDecorator.FocusedBackgroundColor := FTheme.EditSettings.FocusedBackgroundColor;
+  EditDecorator.NormalFrameColor := FTheme.EditSettings.NormalFrameColor;
+  EditDecorator.FocusedFrameColor := FTheme.EditSettings.FocusedFrameColor;
+  FTheme.EditSettings.CustomTextSettings.ApplyTo(Edit1);
+
+  // Отображает только часть темы отвечающей за состояние Focused
+  EditDecorator := TControlDecorator.GetDecorator(Edit2);
+  EditDecorator.NormalBackgroundColor := FTheme.EditSettings.FocusedBackgroundColor;
+  EditDecorator.NormalFrameColor := FTheme.EditSettings.FocusedFrameColor;
+
+  FTheme.EditSettings.CustomTextSettings.Container := Edit2;
+  FTheme.EditSettings.CustomTextSettings.Apply;
+
+  BorderFrame.ToolButtonColor :=
+    FTheme.FormSettings.BorderFrameSettings.ToolButtonColor;
   BorderFrame.CloseToolButtonMouseOverBackgroundColor :=
-    FTheme.FormSettings.BorderFrameCloseToolButtonMouseOverBackgroundColor;
+    FTheme.FormSettings.BorderFrameSettings.CloseToolButtonMouseOverBackgroundColor;
   BorderFrame.MinToolButtonMouseOverBackgroundColor  :=
-    FTheme.FormSettings.BorderFrameMinToolButtonMouseOverBackgroundColor;
+    FTheme.FormSettings.BorderFrameSettings.MinToolButtonMouseOverBackgroundColor;
   BorderFrame.MaxToolButtonMouseOverBackgroundColor  :=
-    FTheme.FormSettings.BorderFrameMaxToolButtonMouseOverBackgroundColor;
+    FTheme.FormSettings.BorderFrameSettings.MaxToolButtonMouseOverBackgroundColor;
 end;
 
 procedure TMainForm.ToolIconsColorRadioButtonClick(Sender: TObject);
 begin
   CloseIconMouseOverBackgroundColorRadioButton.IsChecked := true;
 
-  SetColor(FTheme.FormSettings.BorderFrameToolButtonColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.ToolButtonColor);
 end;
 
 procedure TMainForm.UnderlineCheckBoxChange(Sender: TObject);
@@ -304,7 +333,7 @@ procedure TMainForm.MaxIconMouseOverBackgrounColorRadioButtonClick(Sender: TObje
 begin
   MaxIconMouseOverBackgrounColorRadioButton.IsChecked := true;
 
-  SetColor(FTheme.FormSettings.BorderFrameMaxToolButtonMouseOverBackgroundColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.MaxToolButtonMouseOverBackgroundColor);
 end;
 
 procedure TMainForm.MinIconMouseOverBackgrounColorRadioButtonClick(
@@ -312,7 +341,7 @@ procedure TMainForm.MinIconMouseOverBackgrounColorRadioButtonClick(
 begin
   MinIconMouseOverBackgrounColorRadioButton.IsChecked := true;
 
-  SetColor(FTheme.FormSettings.BorderFrameMinToolButtonMouseOverBackgroundColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.MinToolButtonMouseOverBackgroundColor);
 end;
 
 procedure TMainForm.SaveMenuItem0Click(Sender: TObject);
@@ -400,7 +429,7 @@ procedure TMainForm.CloseIconMouseOverBackgroundColorRadioButtonClick(
 begin
   CloseIconMouseOverBackgroundColorRadioButton.IsChecked := true;
 
-  SetColor(FTheme.FormSettings.BorderFrameCloseToolButtonMouseOverBackgroundColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.CloseToolButtonMouseOverBackgroundColor);
 end;
 
 procedure TMainForm.ColorQuadChange(Sender: TObject);
@@ -412,7 +441,7 @@ begin
 
   if BorderFrameRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.BorderFrameColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.Color := Color;
   end
   else
   if FormBackgroundRadioButton.IsChecked then
@@ -422,7 +451,7 @@ begin
   else
   if FormCaptionRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.CustomTextSettings.FontColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontColor := Color;
   end
   else
   if CommonTextSettingsRadioButton.IsChecked then
@@ -490,49 +519,69 @@ begin
     FTheme.HintTheme.BorderFrameColor := Color;
   end
   else
-  if ButtonNormalBackgroundRadioButton.IsChecked then
+  if ControlNormalBackgroundRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.NormalBackgroundColor := Color;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.NormalBackgroundColor := Color
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.NormalBackgroundColor := Color;
   end
   else
-  if ButtonFocusedBackgroundRadioButton.IsChecked then
+  if ControlFocusedBackgroundRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.FocusedBackgroundColor := Color;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.FocusedBackgroundColor := Color
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.FocusedBackgroundColor := Color;
   end
   else
-  if ButtonNormalFrameRadioButton.IsChecked then
+  if ControlNormalFrameRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.NormalFrameColor := Color;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.NormalFrameColor := Color
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.NormalFrameColor := Color;
   end
   else
-  if ButtonFocusedFrameRadioButton.IsChecked then
+  if ControlFocusedFrameRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.FocusedFrameColor := Color;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.FocusedFrameColor := Color
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.FocusedFrameColor := Color;
   end
   else
-  if ButtonLabelTextRadioButton.IsChecked then
+  if ControlLabelTextRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.CustomTextSettings.FontColor := Color;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.CustomTextSettings.FontColor := Color
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.CustomTextSettings.FontColor := Color;
   end
   else
   if ToolIconsColorRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.BorderFrameToolButtonColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.ToolButtonColor := Color;
   end
   else
   if CloseIconMouseOverBackgroundColorRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.BorderFrameCloseToolButtonMouseOverBackgroundColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.CloseToolButtonMouseOverBackgroundColor := Color;
   end
   else
   if MinIconMouseOverBackgrounColorRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.BorderFrameMinToolButtonMouseOverBackgroundColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.MinToolButtonMouseOverBackgroundColor := Color;
   end
   else
   if MaxIconMouseOverBackgrounColorRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.BorderFrameMaxToolButtonMouseOverBackgroundColor := Color;
+    FTheme.FormSettings.BorderFrameSettings.MaxToolButtonMouseOverBackgroundColor := Color;
   end;
 
   ThemeApply;
@@ -547,6 +596,11 @@ begin
   SetColor(FTheme.CommonSettings.CustomTextSettings.FontColor);
 end;
 
+procedure TMainForm.EditRadioButtonClick(Sender: TObject);
+begin
+  EditRadioButton.IsChecked := true;
+end;
+
 procedure TMainForm.FormBackgroundRadioButtonClick(Sender: TObject);
 begin
   FormBackgroundRadioButton.IsChecked := true;
@@ -557,9 +611,9 @@ procedure TMainForm.FormCaptionRadioButtonClick(Sender: TObject);
 begin
   FormCaptionRadioButton.IsChecked := true;
 
-  SetTextSettings(FTheme.FormSettings.CustomTextSettings);
+  SetTextSettings(FTheme.FormSettings.BorderFrameSettings. CaptionTextSettings);
 
-  SetColor(FTheme.FormSettings.CustomTextSettings.FontColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontColor);
 end;
 
 procedure TMainForm.FormCreate(Sender: TObject);
@@ -574,9 +628,11 @@ begin
   BorderFrame.Kind := TBorderFrameKind.bfkNormal;
 
   Self.Fill.Color := FTheme.FormSettings.BackgroundColor;
-  BorderFrame.Color := FTheme.FormSettings.BorderFrameColor;
-  BorderFrame.CaptionColor := FTheme.FormSettings.CustomTextSettings.FontColor;
-  BorderFrame.CaptionText.TextSettings.Font.Size := FTheme.FormSettings.CustomTextSettings.FontSize;
+  BorderFrame.Color := FTheme.FormSettings.BorderFrameSettings.Color;
+  BorderFrame.CaptionText.TextSettings.FontColor :=
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontColor;
+  BorderFrame.CaptionText.TextSettings.Font.Size :=
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontSize;
 
   FormCaptionRadioButton.IsChecked := true;
 
@@ -606,6 +662,9 @@ begin
 
   FTheme.DecorateButton(Button1);
   FTheme.DecorateButton(Button2);
+
+  FTheme.DecorateEdit(Edit1);
+  FTheme.DecorateEdit(Edit2);
 
   ThemeApply;
 end;
@@ -701,7 +760,7 @@ var
 begin
   BorderFrameKind := TBorderFrameKind(
     BorderFrameKindComboBox.Items.Objects[BorderFrameKindComboBox.ItemIndex]);
-  FTheme.FormSettings.BorderFrameKind := BorderFrameKind;
+  FTheme.FormSettings.BorderFrameSettings.Kind := BorderFrameKind;
 
   ThemeApply;
 end;
@@ -710,7 +769,7 @@ procedure TMainForm.BorderFrameRadioButtonClick(Sender: TObject);
 begin
   BorderFrameRadioButton.IsChecked := true;
 
-  SetColor(FTheme.FormSettings.BorderFrameColor);
+  SetColor(FTheme.FormSettings.BorderFrameSettings.Color);
 end;
 
 procedure TMainForm.ItemLabelTextRadioButtonClick(Sender: TObject);
@@ -764,6 +823,11 @@ begin
   PopupMenuItem2Rectangle.Fill.Color := FTheme.PopUpMenuTheme.NormalBackgroundColor;
 end;
 
+procedure TMainForm.PastColorButtonClick(Sender: TObject);
+begin
+  HEXEdit.Text := TStringTools.PastFromClipboard;
+end;
+
 procedure TMainForm.PopupMenuBackgroundRadioButtonClick(Sender: TObject);
 begin
   PopupMenuBackgroundRadioButton.IsChecked := true;
@@ -775,10 +839,10 @@ procedure TMainForm.ProcessTextStyleCheckBoxes;
 begin
   if FormCaptionRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.CustomTextSettings.Bold := BoldCheckBox.IsChecked;
-    FTheme.FormSettings.CustomTextSettings.Italic := ItalicCheckBox.IsChecked;
-    FTheme.FormSettings.CustomTextSettings.Underline := UnderlineCheckBox.IsChecked;
-    FTheme.FormSettings.CustomTextSettings.StrikeOut := StrikeOutCheckBox.IsChecked;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.Bold := BoldCheckBox.IsChecked;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.Italic := ItalicCheckBox.IsChecked;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.Underline := UnderlineCheckBox.IsChecked;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.StrikeOut := StrikeOutCheckBox.IsChecked;
   end
   else
   if CommonTextSettingsRadioButton.IsChecked then
@@ -811,46 +875,99 @@ begin
     FTheme.PopUpMenuTheme.CustomTextSettings.Italic := ItalicCheckBox.IsChecked;
     FTheme.PopUpMenuTheme.CustomTextSettings.Underline := UnderlineCheckBox.IsChecked;
     FTheme.PopUpMenuTheme.CustomTextSettings.StrikeOut := StrikeOutCheckBox.IsChecked;
+  end
+  else
+  if ControlLabelTextRadioButton.IsChecked then
+  begin
+    if ButtonRadioButton.IsChecked then
+    begin
+      FTheme.ButtonSettings.CustomTextSettings.Bold := BoldCheckBox.IsChecked;
+      FTheme.ButtonSettings.CustomTextSettings.Italic := ItalicCheckBox.IsChecked;
+      FTheme.ButtonSettings.CustomTextSettings.Underline := UnderlineCheckBox.IsChecked;
+      FTheme.ButtonSettings.CustomTextSettings.StrikeOut := StrikeOutCheckBox.IsChecked;
+    end
+    else
+    if EditRadioButton.IsChecked then
+    begin
+      FTheme.EditSettings.CustomTextSettings.Bold := BoldCheckBox.IsChecked;
+      FTheme.EditSettings.CustomTextSettings.Italic := ItalicCheckBox.IsChecked;
+      FTheme.EditSettings.CustomTextSettings.Underline := UnderlineCheckBox.IsChecked;
+      FTheme.EditSettings.CustomTextSettings.StrikeOut := StrikeOutCheckBox.IsChecked;
+    end;
   end;
 
   ThemeApply;
 end;
 
-procedure TMainForm.ButtonFocusedBackgroundRadioButtonClick(Sender: TObject);
+procedure TMainForm.ControlFocusedBackgroundRadioButtonClick(Sender: TObject);
 begin
-  ButtonFocusedBackgroundRadioButton.IsChecked := true;
+  ControlFocusedBackgroundRadioButton.IsChecked := true;
 
-  SetColor(FTheme.ButtonSettings.FocusedBackgroundColor);
+  if ButtonRadioButton.IsChecked then
+    SetColor(FTheme.ButtonSettings.FocusedBackgroundColor)
+  else
+  if EditRadioButton.IsChecked then
+    SetColor(FTheme.EditSettings.FocusedBackgroundColor);
 end;
 
-procedure TMainForm.ButtonFocusedFrameRadioButtonClick(Sender: TObject);
+procedure TMainForm.ControlFocusedFrameRadioButtonClick(Sender: TObject);
 begin
-  ButtonFocusedFrameRadioButton.IsChecked := true;
+  ControlFocusedFrameRadioButton.IsChecked := true;
 
-  SetColor(FTheme.ButtonSettings.FocusedFrameColor);
+  if ButtonRadioButton.IsChecked then
+    SetColor(FTheme.ButtonSettings.FocusedFrameColor)
+  else
+  if EditRadioButton.IsChecked then
+    SetColor(FTheme.EditSettings.FocusedFrameColor);
 end;
 
-procedure TMainForm.ButtonLabelTextRadioButtonClick(Sender: TObject);
+procedure TMainForm.ControlLabelTextRadioButtonClick(Sender: TObject);
 begin
-  ButtonLabelTextRadioButton.IsChecked := true;
+  ControlLabelTextRadioButton.IsChecked := true;
 
-  SetTextSettings(FTheme.ButtonSettings.CustomTextSettings);
-
-  SetColor(FTheme.ButtonSettings.CustomTextSettings.FontColor);
+  if ButtonRadioButton.IsChecked then
+  begin
+    SetTextSettings(FTheme.ButtonSettings.CustomTextSettings);
+    SetColor(FTheme.ButtonSettings.CustomTextSettings.FontColor);
+  end
+  else
+  if EditRadioButton.IsChecked then
+  begin
+    SetTextSettings(FTheme.EditSettings.CustomTextSettings);
+    SetColor(FTheme.EditSettings.CustomTextSettings.FontColor);
+  end
 end;
 
-procedure TMainForm.ButtonNormalBackgroundRadioButtonClick(Sender: TObject);
+procedure TMainForm.ControlNormalBackgroundRadioButtonClick(Sender: TObject);
 begin
-  ButtonNormalBackgroundRadioButton.IsChecked := true;
+  ControlNormalBackgroundRadioButton.IsChecked := true;
 
-  SetColor(FTheme.ButtonSettings.NormalBackgroundColor);
+  if ButtonRadioButton.IsChecked then
+    SetColor(FTheme.ButtonSettings.NormalBackgroundColor)
+  else
+  if EditRadioButton.IsChecked then
+    SetColor(FTheme.EditSettings.NormalBackgroundColor)
 end;
 
-procedure TMainForm.ButtonNormalFrameRadioButtonClick(Sender: TObject);
+procedure TMainForm.ControlNormalFrameRadioButtonClick(Sender: TObject);
 begin
-  ButtonNormalFrameRadioButton.IsChecked := true;
+  ControlNormalFrameRadioButton.IsChecked := true;
 
-  SetColor(FTheme.ButtonSettings.NormalFrameColor);
+  if ButtonRadioButton.IsChecked then
+    SetColor(FTheme.ButtonSettings.NormalFrameColor)
+  else
+  if EditRadioButton.IsChecked then
+    SetColor(FTheme.EditSettings.NormalFrameColor);
+end;
+
+procedure TMainForm.CopyColorButtonClick(Sender: TObject);
+begin
+  TStringTools.CopyToClipboard(HEXEdit.Text);
+end;
+
+procedure TMainForm.ButtonRadioButtonClick(Sender: TObject);
+begin
+  ButtonRadioButton.IsChecked := true;
 end;
 
 procedure TMainForm.HintBorderFrameRadioButtonClick(Sender: TObject);
@@ -889,7 +1006,7 @@ begin
 
   if FormCaptionRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.CustomTextSettings.FontFamily := FontFamily;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontFamily := FontFamily;
   end
   else
   if CommonTextSettingsRadioButton.IsChecked then
@@ -909,6 +1026,15 @@ begin
   if PopupMenuItemTextColorRadioButton.IsChecked then
   begin
     FTheme.PopUpMenuTheme.CustomTextSettings.FontFamily := FontFamily;
+  end
+  else
+  if ControlLabelTextRadioButton.IsChecked then
+  begin
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.CustomTextSettings.FontFamily := FontFamily
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.CustomTextSettings.FontFamily := FontFamily;
   end;
 
   ThemeApply;
@@ -924,7 +1050,7 @@ begin
 
   if FormCaptionRadioButton.IsChecked then
   begin
-    FTheme.FormSettings.CustomTextSettings.FontSize := FontSize;
+    FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontSize := FontSize;
   end
   else
   if CommonTextSettingsRadioButton.IsChecked then
@@ -947,9 +1073,13 @@ begin
     FTheme.PopUpMenuTheme.CustomTextSettings.FontSize := FontSize;
   end
   else
-  if ButtonLabelTextRadioButton.IsChecked then
+  if ControlLabelTextRadioButton.IsChecked then
   begin
-    FTheme.ButtonSettings.CustomTextSettings.FontSize := FontSize;
+    if ButtonRadioButton.IsChecked then
+      FTheme.ButtonSettings.CustomTextSettings.FontSize := FontSize
+    else
+    if EditRadioButton.IsChecked then
+      FTheme.EditSettings.CustomTextSettings.FontSize := FontSize;
   end;
 
   ThemeApply;
@@ -965,6 +1095,8 @@ var
   FontFamily: String;
   Index: Integer;
 begin
+  FormCaptionRadioButton.IsChecked := true;
+
   if not FileExists(AFileName) then
     raise Exception.CreateFmt('File "%s" not exists', [AFileName]);
 
@@ -972,21 +1104,21 @@ begin
 
   ThemeApply;
 
-  SetTextSettings(FTheme.FormSettings.CustomTextSettings);
+  SetTextSettings(FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings);
 
   BorderFrameKindComboBox.SilentIndexChange(
     BorderFrameKindComboBox.Items.IndexOf(
-      FTheme.FormSettings.BorderFrameKind.ToString));
+      FTheme.FormSettings.BorderFrameSettings.Kind.ToString));
 
   FontSizeComboBox.SilentIndexChange(
     FontSizeComboBox.Items.IndexOf(
-      FTheme.FormSettings.CustomTextSettings.FontSize.ToString));
+      FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontSize.ToString));
 
 //  Index := FontSizeComboBox.Items.IndexOf(
 //    FTheme.FormSettings.CustomTextSettings.FontSize.ToString);
 //  FontSizeComboBox.ItemIndex := Index;
 
-  FontFamily := FTheme.FormSettings.CustomTextSettings.FontFamily;
+  FontFamily := FTheme.FormSettings.BorderFrameSettings.CaptionTextSettings.FontFamily;
   if FontFamily.Length = 0 then
     FontFamily := DEFAUL_FONT_FAMILY;
   Index := FontFamilyComboBox.Items.IndexOf(FontFamily);

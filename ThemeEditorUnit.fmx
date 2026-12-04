@@ -2,8 +2,8 @@ object MainForm: TMainForm
   Left = 0
   Top = 0
   Caption = 'Theme editor'
-  ClientHeight = 876
-  ClientWidth = 1221
+  ClientHeight = 863
+  ClientWidth = 1396
   Fill.Color = xFF007B5D
   Fill.Kind = Solid
   FormFactor.Width = 320
@@ -14,7 +14,7 @@ object MainForm: TMainForm
   OnShow = FormShow
   DesignerMasterStyle = 0
   object MenuBar1: TMenuBar
-    Size.Width = 1221.000000000000000000
+    Size.Width = 1396.000000000000000000
     Size.Height = 24.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
@@ -29,8 +29,8 @@ object MainForm: TMainForm
   end
   object ContentLayout: TLayout
     Align = Client
-    Size.Width = 1221.000000000000000000
-    Size.Height = 852.000000000000000000
+    Size.Width = 1396.000000000000000000
+    Size.Height = 839.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 1
     object FormGroupBox: TGroupBox
@@ -162,8 +162,8 @@ object MainForm: TMainForm
     end
     object NavigateLayout: TLayout
       Align = Bottom
-      Position.Y = 802.000000000000000000
-      Size.Width = 1221.000000000000000000
+      Position.Y = 789.000000000000000000
+      Size.Width = 1396.000000000000000000
       Size.Height = 50.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
@@ -183,7 +183,7 @@ object MainForm: TMainForm
       end
       object CloseButton: TButton
         Anchors = [akRight, akBottom]
-        Position.X = 1124.000000000000000000
+        Position.X = 1299.000000000000000000
         Position.Y = 14.000000000000000000
         TabOrder = 2
         Text = 'Close'
@@ -193,7 +193,7 @@ object MainForm: TMainForm
     object PopupMenuGroupBox: TGroupBox
       StyledSettings = [Family, Size, Style, Other]
       Position.X = 567.000000000000000000
-      Position.Y = 280.000000000000000000
+      Position.Y = 278.000000000000000000
       Size.Width = 509.000000000000000000
       Size.Height = 220.000000000000000000
       Size.PlatformDefault = False
@@ -399,8 +399,8 @@ object MainForm: TMainForm
     end
     object SettingsLayout: TLayout
       Align = Bottom
-      Position.Y = 525.000000000000000000
-      Size.Width = 1221.000000000000000000
+      Position.Y = 512.000000000000000000
+      Size.Width = 1396.000000000000000000
       Size.Height = 277.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
@@ -451,14 +451,14 @@ object MainForm: TMainForm
         object HEXEdit: TEdit
           Touch.InteractiveGestures = [LongTap, DoubleTap]
           TabOrder = 3
-          Position.X = 346.000000000000000000
+          Position.X = 352.000000000000000000
           Position.Y = 25.000000000000000000
           Margins.Left = 10.000000000000000000
         end
         object HEXLabel: TLabel
           StyledSettings = [Family, Size, Style]
           Margins.Left = 10.000000000000000000
-          Position.X = 346.000000000000000000
+          Position.X = 351.000000000000000000
           Position.Y = 6.000000000000000000
           TextSettings.FontColor = claWhite
           Text = 'HEX'
@@ -466,7 +466,7 @@ object MainForm: TMainForm
         end
         object ApplyColorButton: TButton
           StyledSettings = [Size, Style, FontColor]
-          Position.X = 346.000000000000000000
+          Position.X = 352.000000000000000000
           Position.Y = 53.000000000000000000
           Size.Width = 101.000000000000000000
           Size.Height = 22.000000000000000000
@@ -475,14 +475,29 @@ object MainForm: TMainForm
           Text = 'Apply color'
           OnClick = ApplyColorButtonClick
         end
+        object CopyColorButton: TButton
+          Position.X = 352.000000000000000000
+          Position.Y = 86.000000000000000000
+          TabOrder = 5
+          Text = 'Copy'
+          OnClick = CopyColorButtonClick
+        end
+        object PastColorButton: TButton
+          Position.X = 352.000000000000000000
+          Position.Y = 116.000000000000000000
+          TabOrder = 6
+          Text = 'Past'
+          OnClick = PastColorButtonClick
+        end
       end
       object FontSettingsLayout: TLayout
-        Align = Client
-        Size.Width = 668.000000000000000000
+        Align = Left
+        Position.X = 553.000000000000000000
+        Size.Width = 218.000000000000000000
         Size.Height = 277.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
-        object Layout5: TLayout
+        object TestSettingsLayout: TLayout
           Align = Left
           Size.Width = 205.000000000000000000
           Size.Height = 277.000000000000000000
@@ -580,121 +595,12 @@ object MainForm: TMainForm
             OnChange = StrikeOutCheckBoxChange
           end
         end
-        object ButtonGroupBox: TGroupBox
-          StyledSettings = [Family, Size, Style, Other]
-          Position.X = 222.000000000000000000
-          Position.Y = 18.000000000000000000
-          Size.Width = 383.000000000000000000
-          Size.Height = 225.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Button'
-          TextSettings.FontColor = claWhite
-          TabOrder = 8
-          object ButtonLeftLayout: TLayout
-            Align = Left
-            Margins.Top = 30.000000000000000000
-            Position.Y = 30.000000000000000000
-            Size.Width = 217.000000000000000000
-            Size.Height = 195.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 38
-            object ButtonNormalBackgroundRadioButton: TRadioButton
-              Align = Top
-              StyledSettings = [Family, Size, Style]
-              Margins.Left = 10.000000000000000000
-              Margins.Top = 10.000000000000000000
-              Margins.Bottom = 10.000000000000000000
-              Position.X = 10.000000000000000000
-              Position.Y = 10.000000000000000000
-              Size.Width = 207.000000000000000000
-              Size.Height = 19.000000000000000000
-              Size.PlatformDefault = False
-              TabOrder = 39
-              Text = 'Normal background'
-              TextSettings.FontColor = claWhite
-              OnClick = ButtonNormalBackgroundRadioButtonClick
-            end
-            object ButtonFocusedBackgroundRadioButton: TRadioButton
-              Align = Top
-              StyledSettings = [Family, Size, Style]
-              Margins.Left = 10.000000000000000000
-              Margins.Bottom = 10.000000000000000000
-              Position.X = 10.000000000000000000
-              Position.Y = 39.000000000000000000
-              Size.Width = 207.000000000000000000
-              Size.Height = 19.000000000000000000
-              Size.PlatformDefault = False
-              TabOrder = 40
-              Text = 'Focused background'
-              TextSettings.FontColor = claWhite
-              OnClick = ButtonFocusedBackgroundRadioButtonClick
-            end
-            object ButtonNormalFrameRadioButton: TRadioButton
-              Align = Top
-              StyledSettings = [Family, Size, Style]
-              Margins.Left = 10.000000000000000000
-              Margins.Bottom = 10.000000000000000000
-              Position.X = 10.000000000000000000
-              Position.Y = 68.000000000000000000
-              Size.Width = 207.000000000000000000
-              Size.Height = 19.000000000000000000
-              Size.PlatformDefault = False
-              TabOrder = 43
-              Text = 'Normal frame'
-              TextSettings.FontColor = claWhite
-              OnClick = ButtonNormalFrameRadioButtonClick
-            end
-            object ButtonFocusedFrameRadioButton: TRadioButton
-              Align = Top
-              StyledSettings = [Family, Size, Style]
-              Margins.Left = 10.000000000000000000
-              Margins.Bottom = 10.000000000000000000
-              Position.X = 10.000000000000000000
-              Position.Y = 97.000000000000000000
-              Size.Width = 207.000000000000000000
-              Size.Height = 19.000000000000000000
-              Size.PlatformDefault = False
-              TabOrder = 41
-              Text = 'Focused frame'
-              TextSettings.FontColor = claWhite
-              OnClick = ButtonFocusedFrameRadioButtonClick
-            end
-            object ButtonLabelTextRadioButton: TRadioButton
-              Align = Top
-              StyledSettings = [Family, Size, Style]
-              Margins.Left = 10.000000000000000000
-              Margins.Bottom = 10.000000000000000000
-              Position.X = 10.000000000000000000
-              Position.Y = 126.000000000000000000
-              Size.Width = 207.000000000000000000
-              Size.Height = 19.000000000000000000
-              Size.PlatformDefault = False
-              TabOrder = 42
-              Text = 'Label text'
-              TextSettings.FontColor = claWhite
-              OnClick = ButtonLabelTextRadioButtonClick
-            end
-          end
-          object Button1: TButton
-            Position.X = 250.000000000000000000
-            Position.Y = 38.000000000000000000
-            TabOrder = 39
-            Text = 'Button1'
-          end
-          object Button2: TButton
-            HitTest = False
-            Position.X = 250.000000000000000000
-            Position.Y = 68.000000000000000000
-            TabOrder = 40
-            Text = 'Button2'
-          end
-        end
       end
     end
     object VisualListGroupBox: TGroupBox
       StyledSettings = [Family, Size, Style, Other]
       Position.X = 10.000000000000000000
-      Position.Y = 280.000000000000000000
+      Position.Y = 278.000000000000000000
       Size.Width = 543.000000000000000000
       Size.Height = 220.000000000000000000
       Size.PlatformDefault = False
@@ -885,10 +791,10 @@ object MainForm: TMainForm
     end
     object HintGroupBox: TGroupBox
       StyledSettings = [Family, Size, Style, Other]
-      Position.X = 780.000000000000000000
-      Position.Y = 16.000000000000000000
+      Position.X = 338.000000000000000000
+      Position.Y = 138.000000000000000000
       Size.Width = 431.000000000000000000
-      Size.Height = 140.000000000000000000
+      Size.Height = 134.000000000000000000
       Size.PlatformDefault = False
       Text = 'Hint'
       TextSettings.FontColor = claWhite
@@ -898,7 +804,7 @@ object MainForm: TMainForm
         Margins.Top = 30.000000000000000000
         Position.Y = 30.000000000000000000
         Size.Width = 197.000000000000000000
-        Size.Height = 110.000000000000000000
+        Size.Height = 104.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 32
         object HintLabelTextRadioButton: TRadioButton
@@ -951,7 +857,7 @@ object MainForm: TMainForm
         Margins.Top = 30.000000000000000000
         Margins.Right = 10.000000000000000000
         Size.Width = 224.000000000000000000
-        Size.Height = 110.000000000000000000
+        Size.Height = 104.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 33
         object Panel1: TPanel
@@ -1006,9 +912,9 @@ object MainForm: TMainForm
     object GroupBox1: TGroupBox
       StyledSettings = [Family, Size, Style, Other]
       Position.X = 337.000000000000000000
-      Position.Y = 16.000000000000000000
+      Position.Y = 14.000000000000000000
       Size.Width = 431.000000000000000000
-      Size.Height = 140.000000000000000000
+      Size.Height = 121.000000000000000000
       Size.PlatformDefault = False
       Text = 'Common text settings'
       TextSettings.FontColor = claWhite
@@ -1018,7 +924,7 @@ object MainForm: TMainForm
         Margins.Top = 30.000000000000000000
         Position.Y = 30.000000000000000000
         Size.Width = 197.000000000000000000
-        Size.Height = 110.000000000000000000
+        Size.Height = 91.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 32
         object CommonTextSettingsRadioButton: TRadioButton
@@ -1041,7 +947,7 @@ object MainForm: TMainForm
         Margins.Top = 30.000000000000000000
         Margins.Right = 10.000000000000000000
         Size.Width = 224.000000000000000000
-        Size.Height = 110.000000000000000000
+        Size.Height = 91.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 33
         object Panel2: TPanel
@@ -1076,6 +982,168 @@ object MainForm: TMainForm
             TabOrder = 0
           end
         end
+      end
+    end
+    object ControlGroupBox: TGroupBox
+      StyledSettings = [Family, Size, Style, Other]
+      Position.X = 780.000000000000000000
+      Position.Y = 15.000000000000000000
+      Size.Width = 509.000000000000000000
+      Size.Height = 191.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Controls'
+      TextSettings.FontColor = claWhite
+      TabOrder = 8
+      object ButtonLeftLayout: TLayout
+        Align = Left
+        Margins.Top = 30.000000000000000000
+        Position.Y = 30.000000000000000000
+        Size.Width = 217.000000000000000000
+        Size.Height = 161.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 38
+        object ControlNormalBackgroundRadioButton: TRadioButton
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Left = 10.000000000000000000
+          Margins.Top = 10.000000000000000000
+          Margins.Bottom = 10.000000000000000000
+          Position.X = 10.000000000000000000
+          Position.Y = 10.000000000000000000
+          Size.Width = 207.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 39
+          Text = 'Normal background'
+          TextSettings.FontColor = claWhite
+          OnClick = ControlNormalBackgroundRadioButtonClick
+        end
+        object ControlFocusedBackgroundRadioButton: TRadioButton
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Left = 10.000000000000000000
+          Margins.Bottom = 10.000000000000000000
+          Position.X = 10.000000000000000000
+          Position.Y = 39.000000000000000000
+          Size.Width = 207.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 40
+          Text = 'Focused background'
+          TextSettings.FontColor = claWhite
+          OnClick = ControlFocusedBackgroundRadioButtonClick
+        end
+        object ControlNormalFrameRadioButton: TRadioButton
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Left = 10.000000000000000000
+          Margins.Bottom = 10.000000000000000000
+          Position.X = 10.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 207.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 43
+          Text = 'Normal frame'
+          TextSettings.FontColor = claWhite
+          OnClick = ControlNormalFrameRadioButtonClick
+        end
+        object ControlFocusedFrameRadioButton: TRadioButton
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Left = 10.000000000000000000
+          Margins.Bottom = 10.000000000000000000
+          Position.X = 10.000000000000000000
+          Position.Y = 97.000000000000000000
+          Size.Width = 207.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 41
+          Text = 'Focused frame'
+          TextSettings.FontColor = claWhite
+          OnClick = ControlFocusedFrameRadioButtonClick
+        end
+        object ControlLabelTextRadioButton: TRadioButton
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Left = 10.000000000000000000
+          Margins.Bottom = 10.000000000000000000
+          Position.X = 10.000000000000000000
+          Position.Y = 126.000000000000000000
+          Size.Width = 207.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 42
+          Text = 'Label text'
+          TextSettings.FontColor = claWhite
+          OnClick = ControlLabelTextRadioButtonClick
+        end
+      end
+      object Button1: TButton
+        Position.X = 226.000000000000000000
+        Position.Y = 96.000000000000000000
+        TabOrder = 39
+        Text = 'Button1'
+      end
+      object Button2: TButton
+        HitTest = False
+        Position.X = 226.000000000000000000
+        Position.Y = 126.000000000000000000
+        TabOrder = 40
+        Text = 'Button2'
+      end
+      object ControlsGroupBox: TGroupBox
+        StyledSettings = [Family, Size, Style, Other]
+        Position.X = 225.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 51.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Control class'
+        TextSettings.FontColor = claWhite
+        TabOrder = 42
+        object ButtonRadioButton: TRadioButton
+          StyledSettings = [Family, Size, Style]
+          GroupName = 'Controls'
+          IsChecked = True
+          Position.X = 12.000000000000000000
+          Position.Y = 22.000000000000000000
+          Size.Width = 77.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 38
+          Text = 'Button'
+          TextSettings.FontColor = claWhite
+          OnClick = ButtonRadioButtonClick
+        end
+        object EditRadioButton: TRadioButton
+          StyledSettings = [Family, Size, Style]
+          GroupName = 'Controls'
+          Position.X = 104.000000000000000000
+          Position.Y = 20.000000000000000000
+          Size.Width = 75.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 40
+          Text = 'Edit'
+          TextSettings.FontColor = claWhite
+          OnClick = EditRadioButtonClick
+        end
+      end
+      object Edit1: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 41
+        Text = 'Text'
+        Position.X = 328.000000000000000000
+        Position.Y = 96.000000000000000000
+      end
+      object Edit2: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 43
+        Text = 'Text'
+        Position.X = 327.000000000000000000
+        Position.Y = 126.000000000000000000
+        HitTest = False
       end
     end
   end

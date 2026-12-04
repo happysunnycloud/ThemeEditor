@@ -18,7 +18,7 @@ uses
   FMX.ImageToolsUnit in '..\DevelopmentsCollection\FMX.ImageToolsUnit.pas',
   BinFileTypes in '..\DevelopmentsCollection\Types\BinFileTypes.pas',
   StreamHandler in '..\DevelopmentsCollection\Stream\StreamHandler.pas',
-  FMX.ButtonDecorator in '..\DevelopmentsCollection\FMX.Theme\FMX.ButtonDecorator.pas';
+  FMX.ControlDecorator in '..\DevelopmentsCollection\FMX.Theme\FMX.ControlDecorator.pas';
 
 {$R *.res}
 
