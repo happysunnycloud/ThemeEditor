@@ -172,6 +172,7 @@ object MainForm: TMainForm
         Position.Y = 14.000000000000000000
         TabOrder = 0
         Text = 'Save'
+        TextSettings.Trimming = None
         OnClick = SaveButtonClick
       end
       object LoadButton: TButton
@@ -179,6 +180,7 @@ object MainForm: TMainForm
         Position.Y = 14.000000000000000000
         TabOrder = 1
         Text = 'Load'
+        TextSettings.Trimming = None
         OnClick = LoadButtonClick
       end
       object CloseButton: TButton
@@ -187,6 +189,7 @@ object MainForm: TMainForm
         Position.Y = 14.000000000000000000
         TabOrder = 2
         Text = 'Close'
+        TextSettings.Trimming = None
         OnClick = CloseButtonClick
       end
     end
@@ -473,6 +476,7 @@ object MainForm: TMainForm
           Size.PlatformDefault = False
           TabOrder = 4
           Text = 'Apply color'
+          TextSettings.Trimming = None
           OnClick = ApplyColorButtonClick
         end
         object CopyColorButton: TButton
@@ -480,6 +484,7 @@ object MainForm: TMainForm
           Position.Y = 86.000000000000000000
           TabOrder = 5
           Text = 'Copy'
+          TextSettings.Trimming = None
           OnClick = CopyColorButtonClick
         end
         object PastColorButton: TButton
@@ -487,6 +492,7 @@ object MainForm: TMainForm
           Position.Y = 116.000000000000000000
           TabOrder = 6
           Text = 'Past'
+          TextSettings.Trimming = None
           OnClick = PastColorButtonClick
         end
       end
@@ -1084,6 +1090,7 @@ object MainForm: TMainForm
         Position.Y = 96.000000000000000000
         TabOrder = 39
         Text = 'Button1'
+        TextSettings.Trimming = None
       end
       object Button2: TButton
         HitTest = False
@@ -1091,6 +1098,7 @@ object MainForm: TMainForm
         Position.Y = 126.000000000000000000
         TabOrder = 40
         Text = 'Button2'
+        TextSettings.Trimming = None
       end
       object ControlsGroupBox: TGroupBox
         StyledSettings = [Family, Size, Style, Other]

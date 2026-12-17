@@ -196,14 +196,15 @@ uses
   , FMX.ImageToolsUnit
   , FMX.ControlToolsUnit
   , BorderFrameUnit
-  , FMX.ControlDecorator
+  , FMX.ButtonDecorator
+  , FMX.EditDecorator
   , StringToolsUnit
   ;
 
 procedure TMainForm.ThemeApply;
 var
-  ButtonDecorator: TControlDecorator;
-  EditDecorator: TControlDecorator;
+  ButtonDecorator: TButtonDecorator;
+  EditDecorator: TEditDecorator;
 begin
   Self.Fill.Color := FTheme.FormSettings.BackgroundColor;
   BorderFrame.Kind := FTheme.FormSettings.BorderFrameSettings.Kind;
@@ -243,7 +244,7 @@ begin
   FTheme.HintTheme.CustomTextSettings.ApplyTo(HintLabel);
 
   // Полное отображение темы
-  ButtonDecorator := TControlDecorator.GetDecorator(Button1);
+  ButtonDecorator := TButtonDecorator.GetDecorator(Button1);
   ButtonDecorator.NormalBackgroundColor := FTheme.ButtonSettings.NormalBackgroundColor;
   ButtonDecorator.FocusedBackgroundColor := FTheme.ButtonSettings.FocusedBackgroundColor;
   ButtonDecorator.NormalFrameColor := FTheme.ButtonSettings.NormalFrameColor;
@@ -251,7 +252,7 @@ begin
   FTheme.ButtonSettings.CustomTextSettings.ApplyTo(Button1);
 
   // Отображает только часть темы отвечающей за состояние Focused
-  ButtonDecorator := TControlDecorator.GetDecorator(Button2);
+  ButtonDecorator := TButtonDecorator.GetDecorator(Button2);
   ButtonDecorator.NormalBackgroundColor := FTheme.ButtonSettings.FocusedBackgroundColor;
   ButtonDecorator.NormalFrameColor := FTheme.ButtonSettings.FocusedFrameColor;
 
@@ -259,7 +260,7 @@ begin
   FTheme.ButtonSettings.CustomTextSettings.Apply;
 
   // Полное отображение темы
-  EditDecorator := TControlDecorator.GetDecorator(Edit1);
+  EditDecorator := TEditDecorator.GetDecorator(Edit1);
   EditDecorator.NormalBackgroundColor := FTheme.EditSettings.NormalBackgroundColor;
   EditDecorator.FocusedBackgroundColor := FTheme.EditSettings.FocusedBackgroundColor;
   EditDecorator.NormalFrameColor := FTheme.EditSettings.NormalFrameColor;
@@ -267,7 +268,7 @@ begin
   FTheme.EditSettings.CustomTextSettings.ApplyTo(Edit1);
 
   // Отображает только часть темы отвечающей за состояние Focused
-  EditDecorator := TControlDecorator.GetDecorator(Edit2);
+  EditDecorator := TEditDecorator.GetDecorator(Edit2);
   EditDecorator.NormalBackgroundColor := FTheme.EditSettings.FocusedBackgroundColor;
   EditDecorator.NormalFrameColor := FTheme.EditSettings.FocusedFrameColor;
 
